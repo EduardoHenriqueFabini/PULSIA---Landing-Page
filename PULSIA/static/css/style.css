@@ -1,0 +1,189 @@
+/* ==========================================================================
+   1. VARIÁVEIS CSS (Com Dark Mode do Gemini)
+   ========================================================================== */
+:root {
+    --bg-base: #ffffff;
+    --bg-muted: #f5f5f7;
+    --text-main: #000000;
+    --text-muted: #6e6e73;
+    --accent: #000000;
+    --border: #e5e5e5;
+    --radius: 12px;
+    --font: 'Inter', sans-serif;
+    --transition: all 0.5s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+[data-theme="dark"] {
+    /* Paleta inspirada no Google Gemini (Reduz Fadiga Visual) */
+    --bg-base: #131314;       /* Cinza chumbo escuro */
+    --bg-muted: #1e1e1f;      /* Fundo de cards/modais - Elevação */
+    --text-main: #e3e3e3;     /* Branco Gelo */
+    --text-muted: #c4c7c5;    /* Cinza claro elegante */
+    --accent: #ffffff;
+    --border: rgba(255, 255, 255, 0.12); /* Bordas sutis */
+}
+
+/* Base Lenis (Scroll Suave) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { font-family: var(--font); background-color: var(--bg-base); color: var(--text-main); -webkit-font-smoothing: antialiased; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+a { text-decoration: none; color: inherit; }
+
+/* ==========================================================================
+   2. HEADER
+   ========================================================================== */
+header {
+    padding: 16px 0; position: fixed; top: 0; width: 100%; z-index: 1000;
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border); transition: transform 0.4s ease, background-color 0.4s ease;
+    background-color: rgba(255, 255, 255, 0.85); 
+}
+header.header-hidden { transform: translateY(-100%); }
+[data-theme="dark"] header { background-color: rgba(19, 19, 20, 0.85); }
+
+.header-content { display: flex; justify-content: space-between; align-items: center; }
+.logo { font-weight: 800; font-size: 1.5rem; letter-spacing: -0.05em; color: var(--text-main); cursor: pointer; }
+.header-actions { display: flex; align-items: center; gap: 24px; }
+.theme-toggle { background: none; border: none; cursor: pointer; color: var(--text-main); display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; transition: var(--transition); }
+.theme-toggle:hover { background-color: var(--bg-muted); }
+
+/* ==========================================================================
+   3. BOTÕES (WIPE)
+   ========================================================================== */
+.btn { position: relative; overflow: hidden; border-radius: 100px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: color 0.4s ease, border-color 0.4s ease, transform 0.3s ease; z-index: 1; font-family: inherit; background: transparent; }
+.btn::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; transform: scaleX(0); transform-origin: left; transition: transform 0.4s cubic-bezier(0.2, 1, 0.3, 1); z-index: -1; }
+.btn:hover::before { transform: scaleX(1); }
+.btn:hover { transform: scale(1.02); }
+
+.btn-header, .btn-primary { border: 1px solid var(--text-main); color: var(--text-main); }
+.btn-header::before, .btn-primary::before { background: var(--text-main); }
+.btn-header:hover, .btn-primary:hover { color: var(--bg-base); }
+.btn-header { padding: 10px 24px; font-size: 0.95rem; }
+.btn-xl { padding: 18px 40px; font-size: 1.1rem; }
+.w-100 { width: 100%; }
+
+/* ==========================================================================
+   4. LAYOUT & TYPOGRAPHY
+   ========================================================================== */
+.hero { height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding-top: 80px; }
+.hero-wrapper { max-width: 900px; }
+.main-headline { font-size: clamp(2.5rem, 8vw, 5.5rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.05em; margin-bottom: 32px; }
+.sub-headline { font-size: 1.3rem; color: var(--text-muted); max-width: 650px; margin: 0 auto 48px; font-weight: 400; }
+
+.section-container { padding: 120px 0; }
+.border-top { border-top: 1px solid var(--border); }
+.bg-muted { background-color: var(--bg-muted); }
+
+.section-label { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 24px; display: block; }
+.display-title { font-size: 3rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
+
+.grid-2-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+.content-text p { font-size: 1.25rem; color: var(--text-muted); margin-bottom: 24px; }
+
+.data-wrapper { display: flex; justify-content: space-around; gap: 40px; text-align: center; }
+.data-item .number { font-size: 6rem; font-weight: 800; display: block; margin-bottom: 10px; letter-spacing: -0.05em; }
+.data-item h4 { font-size: 1.4rem; margin-bottom: 15px; }
+.data-item p { max-width: 300px; color: var(--text-muted); margin: 0 auto; }
+
+.grid-3-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.card { padding: 60px 40px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--bg-muted); transition: var(--transition); }
+.card:hover { transform: scale(1.05); border-color: var(--text-main); }
+.card-icon { width: 40px; height: 40px; margin-bottom: 30px; color: var(--text-main); }
+.card-icon svg { width: 100%; height: 100%; stroke: currentColor; stroke-width: 1.5; fill: none; }
+
+/* ==========================================================================
+   5. COLOR BLOCKING E MARQUEE (AWWWARDS)
+   ========================================================================== */
+/* Inverte cores da seção clara */
+.section-light { background-color: #f5f5f7 !important; color: #111111 !important; }
+.section-light .text-muted, .section-light .section-label, .section-light p { color: #555555 !important; }
+.section-light .card { background-color: #ffffff !important; border-color: #dddddd !important; }
+.section-light .card-icon { color: #000000 !important; }
+.section-light .card:hover { border-color: #111111 !important; transform: translateY(-5px); }
+
+/* Marquee / Letreiro Deslizante */
+.marquee-container {
+    width: 100%; overflow: hidden; padding: 24px 0; background: var(--bg-base);
+    white-space: nowrap; display: flex; align-items: center;
+}
+.marquee-content {
+    display: flex; gap: 2rem;
+    animation: marquee 30s linear infinite;
+}
+.marquee-content span {
+    font-size: 1.5rem; font-weight: 800; letter-spacing: 0.1em;
+    color: var(--text-muted); text-transform: uppercase;
+}
+@keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+/* ==========================================================================
+   6. MODAL (Com inputs estilo Google/Gemini)
+   ========================================================================== */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); z-index: 2000; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: var(--transition); }
+.modal-overlay.active { opacity: 1; visibility: visible; }
+.modal-content { background: var(--bg-muted); padding: 56px 48px; border-radius: 24px; width: 90%; max-width: 440px; position: relative; border: 1px solid var(--border); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4); transform: translateY(20px) scale(0.95); transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+.modal-overlay.active .modal-content { transform: translateY(0) scale(1); }
+.close-modal { position: absolute; top: 24px; right: 24px; width: 36px; height: 36px; border-radius: 50%; background: var(--bg-base); border: 1px solid var(--border); color: var(--text-muted); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: var(--transition); }
+.close-modal:hover { background: var(--text-main); color: var(--bg-base); transform: scale(1.1); }
+.modal-header { text-align: center; margin-bottom: 32px; }
+.modal-header h2 { font-size: 1.8rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 12px; }
+.modal-header p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.5; }
+.input-group { margin-bottom: 16px; }
+
+/* O Fundo transparente dos inputs estilo Gemini */
+.modal-content input { 
+    width: 100%; padding: 18px 20px; border-radius: 12px; 
+    border: 1px solid var(--border); 
+    background: rgba(255, 255, 255, 0.03); 
+    color: var(--text-main); font-size: 1rem; outline: none; font-family: inherit; transition: all 0.3s ease; 
+}
+:root .modal-content input { background: rgba(0, 0, 0, 0.03); } /* Fundo claro no Light Mode */
+
+.modal-content input::placeholder { color: var(--text-muted); }
+.modal-content input:focus { background: rgba(255, 255, 255, 0.08); border-color: var(--text-main); }
+:root .modal-content input:focus { background: rgba(0, 0, 0, 0.06); }
+
+.success-message { display: none; text-align: center; padding: 24px 0; color: #10b981; font-weight: 700; font-size: 1.1rem; }
+
+/* ==========================================================================
+   7. PÁGINAS LEGAIS E FOOTER
+   ========================================================================== */
+.legal-page { padding: 160px 0 100px; }
+.legal-container { max-width: 800px; margin: 0 auto; }
+.legal-header { margin-bottom: 60px; border-bottom: 1px solid var(--border); padding-bottom: 32px; }
+.legal-header h1 { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; letter-spacing: -0.04em; margin-bottom: 12px; }
+.last-updated { color: var(--text-muted); font-size: 1rem; }
+.legal-content h2 { font-size: 1.5rem; font-weight: 700; margin: 48px 0 20px; letter-spacing: -0.02em; }
+.legal-content p, .legal-content li { font-size: 1.125rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 20px; }
+.legal-content strong { color: var(--text-main); }
+.legal-content ul { padding-left: 24px; margin-bottom: 32px; }
+.legal-content li { margin-bottom: 12px; }
+
+.site-footer { padding: 100px 0 40px; border-top: 1px solid var(--border); background-color: var(--bg-base); }
+.footer-grid { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 80px; }
+.footer-nav { display: flex; gap: 80px; justify-content: flex-end; }
+.footer-col h5 { margin-bottom: 20px; font-size: 1rem; }
+.footer-col a { display: block; color: var(--text-muted); margin-bottom: 10px; transition: var(--transition); }
+.footer-col a:hover { color: var(--text-main); }
+.footer-bottom { display: flex; justify-content: space-between; padding-top: 40px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.9rem; }
+.socials a { margin-left: 20px; transition: var(--transition); }
+.socials a:hover { color: var(--text-main); }
+
+/* ANIMAÇÕES REVEAL */
+.reveal, .reveal-up, .reveal-scale { opacity: 0; transition: all 1s cubic-bezier(0.2, 1, 0.3, 1); }
+.reveal { transform: translateY(30px); }
+.reveal-up { transform: translateY(50px); }
+.reveal-scale { transform: scale(0.85); }
+.active { opacity: 1; transform: translateY(0) scale(1); }
+
+@media (max-width: 768px) {
+    .grid-2-cols, .grid-3-cols, .footer-grid, .data-wrapper { grid-template-columns: 1fr; flex-direction: column; }
+    .footer-nav { justify-content: flex-start; margin-top: 40px; }
+    .data-item .number { font-size: 4rem; }
+}
